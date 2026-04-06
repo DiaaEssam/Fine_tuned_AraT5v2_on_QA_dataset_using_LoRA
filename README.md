@@ -6,6 +6,27 @@ Trained and evaluated on a SQuAD-style Arabic QA dataset. The model learns to ex
 
 ---
 
+## Model on Hugging Face
+
+The fine-tuned model is available on the Hugging Face Hub:
+**[Diaa-Essam/AraT5v2_on_QA_dataset_using_LoRA](https://huggingface.co/Diaa-Essam/AraT5v2_on_QA_dataset_using_LoRA)**
+
+```python
+from transformers import T5Tokenizer, T5ForConditionalGeneration
+from peft import PeftModel
+
+tokenizer  = T5Tokenizer.from_pretrained("UBC-NLP/AraT5v2-base-1024")
+base_model = T5ForConditionalGeneration.from_pretrained("UBC-NLP/AraT5v2-base-1024")
+model      = PeftModel.from_pretrained(base_model, "Diaa-Essam/AraT5v2_on_QA_dataset_using_LoRA")
+
+input_text = "question: ما عاصمة مصر؟ context: القاهرة هي عاصمة جمهورية مصر العربية."
+inputs = tokenizer(input_text, return_tensors="pt")
+output = model.generate(**inputs, max_length=64, num_beams=4)
+print(tokenizer.decode(output[0], skip_special_tokens=True))
+```
+
+---
+
 ## Results
 
 | Metric | Score |
@@ -13,7 +34,6 @@ Trained and evaluated on a SQuAD-style Arabic QA dataset. The model learns to ex
 | Token F1 | 0.614 |
 | Exact Match | 0.23 |
 | BLEU | 0.475 |
-
 ---
 
 ## Project Structure
