@@ -14,8 +14,6 @@ Trained and evaluated on a SQuAD-style Arabic QA dataset. The model learns to ex
 | Exact Match | 0.23 |
 | BLEU | 0.475 |
 
-*Fill in after evaluation with your best checkpoint.*
-
 ---
 
 ## Project Structure
